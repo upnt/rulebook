@@ -1,0 +1,16 @@
+# What is correct for this project: the language servers whose diagnostics, formatting and fixes
+# count, in the order formatting and fixes are applied. How each server is started and installed
+# comes from rulebook's table; the tools' own settings stay in their files (pyproject.toml).
+version = 1
+
+# Fail on warnings too: ruff reports its problems as warnings.
+fail_on = "warning"
+
+[[server]]
+name    = "ruff"
+version = "0.14.0"
+
+[[server]]
+name     = "basedpyright"
+version  = "1.31.0"
+settings = { basedpyright = { analysis = { typeCheckingMode = "strict" } } }

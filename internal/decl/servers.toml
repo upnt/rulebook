@@ -1,0 +1,56 @@
+# How each language server is started and installed. These are facts about the servers, the same in
+# every project, so declarations only name a server and its version.
+#
+#   command   the server's command line, run in the project root, speaking LSP on stdio
+#   files     glob patterns of the files the server works on (see rulebook's README for the syntax)
+#   install   how to install a given version: pypi = "package", npm = "package", or go = "module"
+#   section   when set, the settings in a declaration are the value of this configuration section
+#             (what the server asks for with workspace/configuration); otherwise they are the root
+#   init_key  when set, initializationOptions are {init_key: settings}; otherwise the settings
+
+[ruff]
+command = ["ruff", "server"]
+files   = ["*.py", "*.pyi"]
+install = { pypi = "ruff" }
+init_key = "settings"
+
+[basedpyright]
+command = ["basedpyright-langserver", "--stdio"]
+files   = ["*.py", "*.pyi"]
+install = { pypi = "basedpyright" }
+
+[pyright]
+command = ["pyright-langserver", "--stdio"]
+files   = ["*.py", "*.pyi"]
+install = { npm = "pyright" }
+
+[gopls]
+command = ["gopls"]
+files   = ["*.go", "go.mod", "go.work"]
+install = { go = "golang.org/x/tools/gopls" }
+section = "gopls"
+
+[biome]
+command = ["biome", "lsp-proxy"]
+files   = ["*.{js,jsx,mjs,cjs,ts,tsx,mts,cts,json,jsonc,css,graphql}"]
+install = { npm = "@biomejs/biome" }
+
+[oxlint]
+command = ["oxlint", "--lsp"]
+files   = ["*.{js,jsx,mjs,cjs,ts,tsx,mts,cts,vue,svelte,astro}"]
+install = { npm = "oxlint" }
+
+[taplo]
+command = ["taplo", "lsp", "stdio"]
+files   = ["*.toml"]
+install = { npm = "@taplo/cli" }
+
+[yaml-language-server]
+command = ["yaml-language-server", "--stdio"]
+files   = ["*.{yaml,yml}"]
+install = { npm = "yaml-language-server" }
+
+[bash-language-server]
+command = ["bash-language-server", "start"]
+files   = ["*.{sh,bash}"]
+install = { npm = "bash-language-server" }
